@@ -1,0 +1,365 @@
+<title>VT 베트남 · 틱톡 바이럴 콘텐츠 리포트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<style>
+  :root{
+    --paper:#e9ecf0; --card:#ffffff; --card-2:#f4f6f8;
+    --ink:#16181d; --ink-soft:#515863; --ink-faint:#828a96;
+    --line:#d6dbe2; --line-soft:#e6eaf0;
+    --silver-2:#9aa2ae; --steel:#333b48;
+    --accent:#2f5fe0; --accent-soft:#eaf0ff;
+    --sun:#c98416; --sun-bg:#faf0dc;
+    --cap:#1f9d6b; --cap-bg:#e4f4ec;
+    --reedle:#2f5fe0; --reedle-bg:#e9f0ff;
+    --asta:#cf3f56; --asta-bg:#fbe6ea;
+    --etc:#6b7280; --etc-bg:#eef1f4;
+    --warn:#c98416; --warn-bg:#faf0dc;
+    --sheen:linear-gradient(112deg,#2b323f 0%,#454f60 34%,#8b93a2 50%,#3c4657 66%,#242a34 100%);
+    --shadow:0 1px 2px rgba(20,25,35,.05),0 8px 24px -12px rgba(20,25,35,.18);
+    --radius:14px;
+    --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+    --sans:"Inter","SF Pro Display","Pretendard","Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0e1014; --card:#181b21; --card-2:#1f232b;
+      --ink:#eceef2; --ink-soft:#a6adb8; --ink-faint:#727a86;
+      --line:#2a2f38; --line-soft:#242932;
+      --accent:#6d92ff; --accent-soft:#1b2740;
+      --sun:#e0a648; --sun-bg:#2a2113; --cap:#4cc493; --cap-bg:#12241d;
+      --reedle:#6d92ff; --reedle-bg:#1b2740; --asta:#ec6178; --asta-bg:#2c151b;
+      --etc:#98a1ad; --etc-bg:#20242c; --warn:#e0a648; --warn-bg:#2a2113;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="light"]{--paper:#e9ecf0;--card:#fff;--card-2:#f4f6f8;--ink:#16181d;--ink-soft:#515863;--ink-faint:#828a96;--line:#d6dbe2;--line-soft:#e6eaf0;--accent:#2f5fe0;--accent-soft:#eaf0ff;--sun:#c98416;--sun-bg:#faf0dc;--cap:#1f9d6b;--cap-bg:#e4f4ec;--reedle:#2f5fe0;--reedle-bg:#e9f0ff;--asta:#cf3f56;--asta-bg:#fbe6ea;--etc:#6b7280;--etc-bg:#eef1f4;--warn:#c98416;--warn-bg:#faf0dc;}
+  :root[data-theme="dark"]{--paper:#0e1014;--card:#181b21;--card-2:#1f232b;--ink:#eceef2;--ink-soft:#a6adb8;--ink-faint:#727a86;--line:#2a2f38;--line-soft:#242932;--accent:#6d92ff;--accent-soft:#1b2740;--sun:#e0a648;--sun-bg:#2a2113;--cap:#4cc493;--cap-bg:#12241d;--reedle:#6d92ff;--reedle-bg:#1b2740;--asta:#ec6178;--asta-bg:#2c151b;--etc:#98a1ad;--etc-bg:#20242c;--warn:#e0a648;--warn-bg:#2a2113;}
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px 90px}
+  .num{font-variant-numeric:tabular-nums;font-family:var(--mono)}
+
+  header.mast{background:var(--sheen);color:#f3f5f8;border-radius:0 0 var(--radius) var(--radius);
+    padding:30px 32px 26px;margin-bottom:22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  header.mast::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 42%);pointer-events:none}
+  .mast .kicker{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#b9c0cd;font-weight:600;margin:0 0 10px}
+  .mast h1{font-size:clamp(23px,4vw,34px);line-height:1.14;margin:0;font-weight:750;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+  .mast h1 .thin{color:#c3cad6;font-weight:400}
+  .mast .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:#c8cfdb}
+  .mast .meta b{color:#fff;font-weight:600}.mast .meta .dot{color:#7b8494}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;box-shadow:var(--shadow)}
+  .kpi .lbl{font-size:11.5px;color:var(--ink-faint);font-weight:600}
+  .kpi .val{font-size:24px;font-weight:750;margin-top:5px;letter-spacing:-.02em}
+  .kpi .val small{font-size:13px;color:var(--ink-soft);font-weight:600}
+  .kpi .sub{font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+
+  .dist{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:16px}
+  .dist .h{font-size:11.5px;color:var(--ink-faint);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:9px}
+  .distbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--card-2)}
+  .distbar > span{display:block}
+  .distleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--ink-soft)}
+  .distleg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;
+    position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 2px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+  .filters,.sorts{display:flex;flex-wrap:wrap;gap:6px}
+  .btn{font-family:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--card);
+    color:var(--ink-soft);padding:5px 12px;border-radius:999px;cursor:pointer;transition:.12s;white-space:nowrap}
+  .btn:hover{border-color:var(--silver-2)}
+  .btn[aria-pressed="true"]{background:var(--steel);color:#fff;border-color:var(--steel)}
+  .sorts .lbl{font-size:11.5px;color:var(--ink-faint);align-self:center;font-weight:600;margin-right:2px}
+  .count{font-size:12px;color:var(--ink-faint);align-self:center}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+  .post{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:0;display:flex;flex-direction:column;overflow:hidden}
+  .post .top{display:flex;align-items:flex-start;gap:10px;padding:13px 15px 10px}
+  .rank{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--ink-faint);background:var(--card-2);
+    border:1px solid var(--line);border-radius:7px;padding:3px 7px;flex-shrink:0;min-width:30px;text-align:center}
+  .who{flex:1;min-width:0}
+  .who .handle{font-weight:700;font-size:14.5px;letter-spacing:-.01em;word-break:break-all}
+  .who .sub{font-size:11.5px;color:var(--ink-faint);margin-top:1px}
+  .who .sub b{color:var(--ink-soft);font-weight:600}
+  .pchip{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+  .flag{display:inline-block;font-size:10px;font-weight:700;color:var(--warn);background:var(--warn-bg);
+    border-radius:5px;padding:1px 6px;margin-left:5px;vertical-align:middle}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .stat{padding:8px 6px;text-align:center;border-right:1px solid var(--line-soft)}
+  .stat:last-child{border-right:0}
+  .stat .k{font-size:10px;color:var(--ink-faint);font-weight:600}
+  .stat .v{font-size:14px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+  .stat.hi .v{color:var(--accent)}
+
+  .body{padding:11px 15px 13px;font-size:12.5px;color:var(--ink-soft);flex:1}
+  .body .row{display:flex;gap:7px;margin-bottom:5px}
+  .body .row:last-child{margin-bottom:0}
+  .body .rk{color:var(--ink-faint);font-weight:700;flex-shrink:0;width:60px;font-size:11.5px}
+  .body .rv{color:var(--ink);flex:1}
+  .body .rv.soft{color:var(--ink-soft)}
+  .foot{padding:0 15px 13px;margin-top:auto}
+  .foot a.gobtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+    font-size:12.5px;font-weight:700;color:#fff;background:var(--steel);border:1px solid var(--steel);
+    border-radius:9px;padding:8px 12px;text-decoration:none;transition:.12s}
+  .foot a.gobtn:hover{background:var(--accent);border-color:var(--accent)}
+  .foot a.gobtn .arr{font-size:13px}
+
+  /* 제품별 표 */
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);background:var(--card);margin-bottom:16px}
+  table.sum{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
+  table.sum th,table.sum td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.sum th:first-child,table.sum td:first-child{text-align:left}
+  table.sum thead th{background:var(--card-2);color:var(--ink-soft);font-weight:650;font-size:11px;letter-spacing:.03em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+  table.sum tbody tr:last-child td{border-bottom:0}
+  table.sum tr.total td{background:var(--card-2);font-weight:750}
+  table.sum .tag{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:var(--ink)}
+  table.sum .tag i{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+  /* 일자별 업로드 */
+  .datebox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px 16px 15px;margin-bottom:16px}
+  .drow{display:grid;grid-template-columns:118px 1fr 34px;align-items:center;gap:10px;padding:3.5px 0;font-size:12.5px}
+  .drow .dl{color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .drow .dl .wd{color:var(--ink-faint);margin-left:3px}
+  .drow .bwrap{background:var(--card-2);border-radius:5px;overflow:hidden}
+  .drow .db{height:15px;border-radius:5px;background:var(--accent);min-width:4px}
+  .drow .dc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .drow.peak .db{background:var(--cap)}
+  .datecap{font-size:11.5px;color:var(--ink-faint);margin-top:9px}
+  .who .date{font-size:11px;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+
+  h2.sec{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;
+    margin:30px 0 10px;display:flex;align-items:center;gap:10px}
+  h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+  .note{font-size:12px;color:var(--ink-faint);line-height:1.7}
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+  .callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--warn);
+    border-radius:0 var(--radius) var(--radius) 0;padding:13px 16px;font-size:13px;color:var(--ink-soft);box-shadow:var(--shadow);margin-bottom:16px}
+  .callout b{color:var(--ink)}
+
+  @media(max-width:760px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:1fr}
+    header.mast{padding:24px 20px 22px}
+    .controls{position:static}
+  }
+</style>
+
+<header class="mast">
+  <p class="kicker">VT Cosmetics · Vietnam TikTok Viral Report</p>
+  <h1>베트남 바이럴 콘텐츠 정리 <span class="thin">— 최근 캠페인 성과 스냅샷</span></h1>
+  <div class="meta">
+    <span>게시물 <b>41건</b></span><span class="dot">·</span>
+    <span>플랫폼 <b>TikTok (VN)</b></span><span class="dot">·</span>
+    <span>수집 <b>2026.07</b></span><span class="dot">·</span>
+    <span>정렬 기본 <b>조회수순</b></span><span class="dot">·</span>
+    <span>지표 <b>yt-dlp·SociaVault 교차검증</b></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="kpis" id="kpis"></div>
+
+  <div class="dist">
+    <div class="h">소구제품 분포 (게시물 수)</div>
+    <div class="distbar" id="distbar"></div>
+    <div class="distleg" id="distleg"></div>
+  </div>
+
+  <h2 class="sec">제품별 예산 · 건수</h2>
+  <div class="tblwrap">
+    <table class="sum">
+      <thead><tr><th>소구제품</th><th>건수</th><th>예산(단가 합)</th><th>예산 비중</th><th>조회수 합</th><th>저장수 합</th></tr></thead>
+      <tbody id="sumbody"></tbody>
+    </table>
+  </div>
+
+  <h2 class="sec">일자별 업로드</h2>
+  <div class="datebox">
+    <div id="datechart"></div>
+    <div class="datecap" id="datecap"></div>
+  </div>
+
+  <div class="callout">
+    <b>읽는 팁 —</b> 상위 조회 2건(tuanduowng 2.5M·hacookie__ 306K)은 각각 <b>개인 논란·톤다운 지적</b>이 붙어 "조회 큼 = 성과 좋음"으로 보기 어렵습니다. 저장·구매문의가 강한 <b>hoangthachthao_(저장 2,070)·hacookie__·chouchou.babe·mi_nee99</b> 쪽이 전환 신호가 뚜렷합니다. 우측 상단에서 <b>저장수·저장률순</b>으로 바꿔 보세요.
+  </div>
+
+  <div class="controls">
+    <div class="filters" id="filters"></div>
+    <div class="sorts">
+      <span class="lbl">정렬</span>
+      <button class="btn" data-sort="views" aria-pressed="true">조회수</button>
+      <button class="btn" data-sort="saves">저장수</button>
+      <button class="btn" data-sort="saverate">저장률</button>
+      <button class="btn" data-sort="date">최신순</button>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <p class="note"><b>데이터 기준</b> · 비디오 30건 = yt-dlp·SociaVault 교차검증 일치, 포토(슬라이드) 11건 = yt-dlp 메타데이터로 조회·좋아요·댓글만(틱톡 포토는 저장수 비공개 → <span class="num">n/a</span>). 단가·팔로워(포토)는 베트남 마스터 시트값, 팔로워(비디오)는 수집 시점 실측. 단가=시트 원화 기준. 저장률 = 저장수 ÷ 조회수(비디오만).</p>
+    <p class="note" style="margin-top:7px">소구제품 분류: 선크림=PDRN Air Cloud, 캡슐크림=PDRN Capsule Cream, 리들샷·마스크=Reedle Shot/PDRN Essence/Daily·CICA Mask 라인, 아스타잔틴=Astaxanthin 비타민C 세럼, 기타=글로우 앰플 미스트·PDRN 성분 정보성·캡션 미표기. · 기준 2026.07.08</p>
+  </footer>
+</div>
+
+<script>
+const CAT = {
+  sun:   {name:"선크림",       col:"var(--sun)",   bg:"var(--sun-bg)"},
+  cap:   {name:"캡슐크림",     col:"var(--cap)",   bg:"var(--cap-bg)"},
+  reedle:{name:"리들샷·마스크",col:"var(--reedle)",bg:"var(--reedle-bg)"},
+  asta:  {name:"아스타잔틴",   col:"var(--asta)",  bg:"var(--asta-bg)"},
+  etc:   {name:"기타",         col:"var(--etc)",   bg:"var(--etc-bg)"},
+};
+const D = [
+ {h:"tuanduowng",f:1592844,p:8019000,v:2500000,l:119800,s:2040,c:445,cat:"cap",prod:"PDRN 캡슐크림",vid:"여름 캠프가 아이 뒷바라지를 도와준다는 일상 브이로그에 캡슐크림 노출",cm:"조회·댓글 폭발했으나 대부분 인플루언서 개인 논란(육아·휴가) 옹호/공방 — 이슈성 바이럴로 제품 반응은 미미",flag:"이슈성 바이럴",u:"https://www.tiktok.com/@tuanduowng/video/7657534011601882389"},
+ {h:"iamq.246",f:311438,p:181500,v:374200,l:480,s:147,c:38,cat:"asta",prod:"아스타잔틴 비타민C 세럼",vid:"칙칙·생기없는 피부 해결책으로 아스타잔틴 세럼 제시",cm:"\"왜 이제 알았지\" 관심 있으나 맞팔(fl chéo) 댓글 다수라 진성 반응은 제한적",u:"https://www.tiktok.com/@iamq.246/video/7649668561522281749"},
+ {h:"actress.lanhuong",f:1163822,p:2138889,v:321500,l:2515,s:246,c:38,cat:"reedle",prod:"데일리 마스크",vid:"매일 써도 영양감 높은 마스크팩 스킨프렙 소구(배우)",cm:"\"피부 예쁘다\" 호평+\"귀찮은 날 10분 붙인다\" 사용 인증. 배우 신뢰도로 긍정적",u:"https://www.tiktok.com/@actress.lanhuong/video/7657158685604515093"},
+ {h:"hacookie__",f:1054958,p:712800,v:306400,l:3238,s:817,c:49,cat:"sun",prod:"Air Cloud 선크림",vid:"여름 강력 추천 선크림으로 제형·발림 소구",cm:"최상단이 \"톤다운\" 지적(257좋아요) — 톤/백탁 호불호. 발림 좋다도 있으나 부정 신호 뚜렷",flag:"톤다운 지적",u:"https://www.tiktok.com/@hacookie__/video/7657380307208785170"},
+ {h:"skinbytuongliinh",f:59100,p:16500,v:285100,l:766,s:null,c:4,cat:"asta",prod:"아스타잔틴 세럼",vid:"비타민C(아스타잔틴) 세럼 꾸준 사용 후기형 슬라이드",cm:"\"쓸수록 좋다, 서서히 결·톤 개선\" 공감 긍정. 잔잔한 개선형 선호층 반응",u:"https://www.tiktok.com/@skinbytuongliinh/photo/7656829006427294983"},
+ {h:"ngdiuthen",f:837099,p:1283333,v:276600,l:1292,s:128,c:8,cat:"sun",prod:"Air Cloud 선크림",vid:"짧은 리액션형으로 에어클라우드 선크림 소개",cm:"\"선크림 싫어하던 엄마도 이건 매일 쓴다\" 등 가벼움·흡수 호평",u:"https://www.tiktok.com/@ngdiuthen/video/7656306230930984212"},
+ {h:"michanne1011",f:63600,p:27500,v:269000,l:1161,s:null,c:21,cat:"reedle",prod:"리들샷 + PDRN (세일)",vid:"리들샷+PDRN 조합 세일/딜 소개 슬라이드",cm:"\"건성엔 좋고 지성엔 글쎄\" 현실후기+\"싼 딜 없어질까 걱정\", 콤보 가격 문의",u:"https://www.tiktok.com/@michanne1011/photo/7656439568526216455"},
+ {h:"michanne1011",f:63600,p:27500,v:258100,l:1581,s:null,c:20,cat:"reedle",prod:"리들샷 + PDRN 에센스",vid:"리들샷+PDRN 에센스 루틴 B&A 슬라이드",cm:"리들샷 리뷰 요청·루틴 B&A 공감 다수. 일부 중고판매 스팸 혼재",u:"https://www.tiktok.com/@michanne1011/photo/7657544132755246343"},
+ {h:"vienvien.skincare",f:27400,p:22000,v:211000,l:862,s:null,c:3,cat:"cap",prod:"PDRN 캡슐크림",vid:"젤+캡슐 양을 피부 상태 따라 조절하는 사용법 슬라이드",cm:"\"혼합피부도 양 조절하면 좋다\" 사용팁 공유 긍정(댓글 소수)",u:"https://www.tiktok.com/@vienvien.skincare/photo/7657096896678464776"},
+ {h:"nguyennewin",f:264857,p:3850000,v:175900,l:573,s:82,c:13,cat:"reedle",prod:"리들샷(300) + PDRN 에센스",vid:"\"따끔따끔 시원하다\" 리들샷 사용 소구",cm:"\"리들샷300+PDRN 에센스 쓰니 피부 탱탱\" 실사용 인증, 사용주기 문의",u:"https://www.tiktok.com/@nguyennewin/video/7657076041218837780"},
+ {h:"bbskincare1",f:1173031,p:4158000,v:167800,l:778,s:77,c:29,cat:"sun",prod:"Air Cloud 선크림",vid:"얇고 보송한 선크림 우선, 마이크로니들(리들샷)로 바이럴한 브랜드 언급하며 선크림 소구",cm:"\"흡수 빠르다\" 호평+\"톤업/방수 되냐\" 질문, 구매문의. 톤업은 안 됨 안내",u:"https://www.tiktok.com/@bbskincare1/video/7657146996851002644"},
+ {h:"thuyvinavi1602",f:452033,p:1188000,v:137500,l:2992,s:287,c:45,cat:"sun",prod:"Air Cloud 선크림",vid:"충분히 발라도 백탁 안 생기는 선크림 적정량 테스트",cm:"\"1티스푼 발라도 흡수 빠르고 백탁 없다\" 호평, PDRN 100(리들샷) 병행 추천",u:"https://www.tiktok.com/@thuyvinavi1602/video/7657183785179696402"},
+ {h:"reviewvidame",f:7439,p:5500,v:128200,l:128,s:null,c:6,cat:"reedle",prod:"데일리 마스크",vid:"마스크 냉장보관 후 사용하는 간편 스킨케어 팁 슬라이드",cm:"냉장보관 팁 공감+\"세안 다시 해야 하나/여드름도 되나\" 사용 질문",u:"https://www.tiktok.com/@reviewvidame/photo/7656408253743615252"},
+ {h:"hoangthachthao_",f:411386,p:916667,v:118200,l:10900,s:2070,c:74,cat:"reedle",prod:"PDRN 에센스 (2종 글로우 루틴)",vid:"피부 글로우업 시켜준 2가지 공유형, 붉은기 완화 소구",cm:"\"구매 고민 중이었는데 딱 좋은 클립\"(32좋아요), 붉은기 완화 공감+구매링크·민감성 문의. 저장 매우 높음",u:"https://www.tiktok.com/@hoangthachthao_/video/7659700538963004679"},
+ {h:"mi_nee99",f:82379,p:346296,v:105100,l:333,s:283,c:42,cat:"reedle",prod:"리들샷 + 데일리 마스크",vid:"급하게 공유하는 꿀팁 — 리들샷+마스크 루틴",cm:"루틴 공감, \"어디서 사냐/링크\" 구매문의 집중",u:"https://www.tiktok.com/@mi_nee99/video/7657120393341226248"},
+ {h:"_dieulinh16_",f:3497331,p:786500,v:101800,l:3346,s:132,c:19,cat:"etc",prod:"PDRN 라인 (캡션 미표기·물광 소구, 추정)",vid:"\"이 물광이 너무 좋다\" 감성형 클립",cm:"\"예쁘다\"류 팬 반응 위주, 제품 관련 언급은 적음(인물 중심 바이럴)",u:"https://www.tiktok.com/@_dieulinh16_/video/7657924463366786325"},
+ {h:"hello.thine",f:219326,p:423500,v:100000,l:2337,s:200,c:12,cat:"sun",prod:"Air Cloud 선크림",vid:"\"구름처럼 얇고 가볍다\" 제형 소구",cm:"\"SPF50인데 아무것도 안 바른 듯\" 호평+구매·지성 사용 문의",u:"https://www.tiktok.com/@hello.thine/video/7649739651640462600"},
+ {h:"trankimdung249",f:1157355,p:823472,v:94400,l:159,s:8,c:42,cat:"cap",prod:"PDRN 캡슐크림",vid:"보습+매일 회복 지지 캡슐크림 제형 소구",cm:"\"캡슐이 장식인 줄 알았는데 빨리 녹아 흡수\" 반전 긍정+지성/여드름 문의",u:"https://www.tiktok.com/@trankimdung249/video/7656314967632645397"},
+ {h:"theminhreal",f:6510,p:611111,v:91100,l:3884,s:99,c:10,cat:"cap",prod:"PDRN 캡슐크림 (4종 비교)",vid:"레티날·펩타이드 등 성분별 캡슐크림 4종 상세 리뷰",cm:"\"PDRN이 제일 인기, 레티날도 병행 중\" 등 종류별 용도 이해에 도움",u:"https://www.tiktok.com/@theminhreal/video/7657786792887848199"},
+ {h:"julie.skincaretip",f:27900,p:22000,v:67800,l:218,s:null,c:3,cat:"cap",prod:"PDRN 캡슐크림 (+리들샷)",vid:"캡슐크림 추천+건성/T존 지성 콤보 사용법 슬라이드",cm:"\"여기저기 추천받아 써봐야겠다\"+캡슐+리들샷 콤보 추천 공감",u:"https://www.tiktok.com/@julie.skincaretip/photo/7657096278622424327"},
+ {h:"trangkieeuf_",f:304307,p:702778,v:67500,l:3590,s:113,c:29,cat:"etc",prod:"글로우 앰플 미스트",vid:"새벽 비행 준비 일상 브이로그에 글로우 앰플 미스트 노출",cm:"\"메이크업 전 뿌리면 촉촉·잘 먹는다\" 사용팁+인물 호감 반응",u:"https://www.tiktok.com/@trangkieeuf_/video/7657745677249826066"},
+ {h:"michanne1011",f:63600,p:27500,v:62800,l:1714,s:null,c:45,cat:"reedle",prod:"리들샷 + PDRN 에센스",vid:"리들샷+PDRN 에센스 사용감/주의점 슬라이드",cm:"\"지성인데 양 조절하니 안 답답·탱탱\" 실후기+타사(beplain) PDRN 비교 문의",u:"https://www.tiktok.com/@michanne1011/photo/7658281765039000840"},
+ {h:"julie.skincaretip",f:27900,p:22000,v:56300,l:47,s:null,c:3,cat:"asta",prod:"아스타잔틴 세럼",vid:"아스타잔틴 세럼 2병째 재구매·꾸준 사용 후기",cm:"\"서서히 개선되는 타입이라 안심하고 쓴다\" 재구매·꾸준사용 긍정",u:"https://www.tiktok.com/@julie.skincaretip/photo/7656252298611461383"},
+ {h:"chouchou.babe",f:58754,p:91667,v:54800,l:260,s:356,c:43,cat:"reedle",prod:"리들샷 100 + CICA 마스크",vid:"2단계로 7일 피부 변화 — 리들샷+시카마스크 챌린지",cm:"마스크 냉장보관 루틴 공감·\"300까지 쓴다\" 인증, 가격 문의. 저장 높음",u:"https://www.tiktok.com/@chouchou.babe/video/7656277587475352865"},
+ {h:"doha_20.07",f:1325964,p:7722000,v:52900,l:2890,s:71,c:30,cat:"sun",prod:"Air Cloud 선크림",vid:"\"선크림은 절대 안 빼먹는다\" 일상형 소구",cm:"크리에이터 팬심 위주(\"영상 좋다\")+\"장바구니 걸어달라\" 구매 요청",u:"https://www.tiktok.com/@doha_20.07/video/7659023320540515602"},
+ {h:"vienvien.skincare",f:27400,p:22000,v:51000,l:37,s:null,c:4,cat:"asta",prod:"아스타잔틴 세럼",vid:"아스타잔틴 세럼 사용법·레이어링 팁 슬라이드",cm:"\"묵은 여드름 자국 옅어졌다·흡수 빠르다\" 긍정 후기",u:"https://www.tiktok.com/@vienvien.skincare/photo/7656253031293472007"},
+ {h:"janehere_official",f:1398878,p:1391500,v:46700,l:2083,s:653,c:53,cat:"sun",prod:"Air Cloud 선크림 (메이크업 베이스)",vid:"노메이크업 메이크업 튜토리얼에서 선크림을 베이스로 사용",cm:"\"얇게 잘 발려 베이스로 좋다\" 호평, 톤업/커버는 안 됨 언급. 저장 653",u:"https://www.tiktok.com/@janehere_official/video/7658224062962945300"},
+ {h:"chouchou.babe",f:58745,p:91667,v:42500,l:632,s:196,c:59,cat:"sun",prod:"Air Cloud 선크림",vid:"메이크업 좋아하는 사람용, 베이스로 발라도 안 무너지는 얇은 선크림",cm:"\"백탁 없고 촉촉 마무리, 여름 베이스로 좋다\" 실사용 호평. 저장 196",u:"https://www.tiktok.com/@chouchou.babe/video/7657499017609252129"},
+ {h:"pinecyy",f:6060,p:174778,v:27600,l:1087,s:94,c:65,cat:"sun",prod:"Air Cloud 선크림 (UV카메라)",vid:"UV카메라로 선크림 도포 커버리지 시연",cm:"시연 흥미로우나 최상단은 \"VT 토너·세럼이 용량 대비 비싸다\" 가격 지적(21좋아요)",u:"https://www.tiktok.com/@pinecyy/video/7658652657246162183"},
+ {h:"miemyii",f:679100,p:1405556,v:23900,l:1354,s:80,c:34,cat:"reedle",prod:"리들샷 + 데일리 마스크",vid:"\"피부 리셋\" 감성 클립, 리들샷 후 마스크 루틴",cm:"\"따라하는 중, 리들샷+마스크 하면 피부 매끈\" 루틴 공감 긍정",u:"https://www.tiktok.com/@miemyii/video/7657409796836052245"},
+ {h:"beautytips4.0",f:277731,p:907500,v:20100,l:40,s:9,c:9,cat:"sun",prod:"Air Cloud 선크림",vid:"\"위는 보송, 속은 촉촉\" 휴지 흡수 테스트",cm:"\"휴지 테스트 보니 진짜 빨리 마른다\" 신뢰, 제형 시연 콘텐츠 호평",u:"https://www.tiktok.com/@beautytips4.0/video/7657546030971489554"},
+ {h:"dsnguyendailam",f:62344,p:366667,v:8258,l:20,s:7,c:2,cat:"cap",prod:"PDRN 캡슐크림 (약사)",vid:"피부 상태별로 맞는 캡슐(진주) 고르기 약사 큐레이션",cm:"\"PDRN 캡슐 만족, 다른 종류 있는 줄 몰랐다\" 선택에 도움(약사 신뢰)",u:"https://www.tiktok.com/@dsnguyendailam/video/7658151404460150037"},
+ {h:"vthuyanh",f:1636131,p:611111,v:6948,l:268,s:22,c:7,cat:"sun",prod:"Air Cloud 선크림",vid:"\"여름엔 얇은 게 최고\" 적정량 도포 시연",cm:"\"많이 발라도 흡수 빠르다\" 호평, 라이브 요청 등",u:"https://www.tiktok.com/@vthuyanh/video/7657739873075334407"},
+ {h:"tieuthu99_",f:169749,p:244444,v:6637,l:12,s:30,c:10,cat:"sun",prod:"Air Cloud 선크림",vid:"\"얇고 가벼운 선크림 하나 추가\" 소구",cm:"\"반달 넘게 쓰는데 가볍다\" 호평+링크 구매문의",u:"https://www.tiktok.com/@tieuthu99_/video/7658680136757251348"},
+ {h:"beautytips4.0",f:277730,p:907500,v:6265,l:649,s:12,c:5,cat:"cap",prod:"PDRN 캡슐크림",vid:"\"물광 원하면 이거\" 건성 소구 캡슐크림",cm:"\"건성인 엄마가 극찬, 결·탄력 개선\" 건성 개선 공감 긍정",u:"https://www.tiktok.com/@beautytips4.0/video/7656460801946995976"},
+ {h:"makeupwithchau_",f:429901,p:733333,v:5838,l:702,s:68,c:12,cat:"sun",prod:"Air Cloud 선크림",vid:"\"가볍기 그지없다\" 선크림 제형 소구",cm:"\"군대에서 매일 여러번 발라도 괜찮았다\" 지속력 인증, 구매 링크 문의",u:"https://www.tiktok.com/@makeupwithchau_/video/7658167061595671828"},
+ {h:"nhuthaoofficial",f:165252,p:366667,v:5203,l:76,s:4,c:8,cat:"sun",prod:"Air Cloud 선크림",vid:"\"이번 여름 하나만 고른다면 이거\" 이유 설명형",cm:"강력추천 공감+\"PDRN 선크림 FOMO\", 장바구니 문의",u:"https://www.tiktok.com/@nhuthaoofficial/video/7657884523618749704"},
+ {h:"maikyhan",f:126496,p:1009800,v:3453,l:63,s:19,c:2,cat:"sun",prod:"Air Cloud 선크림 (메이크업 lót)",vid:"한 달 사용, 메이크업 베이스로 지속력·밀착 좋고 뭉침 없음",cm:"\"구매 링크 달라\" 구매문의+\"양 많이 발라도 1분 만에 흡수\" 시연 신뢰",u:"https://www.tiktok.com/@maikyhan/video/7658230487403498753"},
+ {h:"skinbytuongliinh",f:59100,p:16500,v:2204,l:89,s:null,c:3,cat:"cap",prod:"PDRN 캡슐크림",vid:"건성 피부 캡슐크림 1주 사용 B&A 슬라이드",cm:"\"일주일 만에 결·물광 개선\" 공감(댓글 소수)",u:"https://www.tiktok.com/@skinbytuongliinh/photo/7657911743187930375"},
+ {h:"bacsycuaban2",f:51940,p:1527778,v:534,l:30,s:3,c:6,cat:"etc",prod:"PDRN 성분 (의사 정보성)",vid:"PDRN 성분의 재생·안티에이징 효과와 병용법 의사 설명",cm:"\"설명 들으니 이해된다\"·Phyto PDRN 차이 납득(정보성, 도달 작음)",u:"https://www.tiktok.com/@bacsycuaban2/video/7657383871037590804"},
+ {h:"reviewvidame",f:7439,p:5500,v:208,l:11,s:null,c:2,cat:"cap",prod:"PDRN 캡슐크림",vid:"VT 캡슐크림 종류 소개 슬라이드",cm:"\"캡슐 만족, 종류 이렇게 많은 줄 몰랐다\" 관심(나노 계정, 도달 작음)",u:"https://www.tiktok.com/@reviewvidame/photo/7657909755666631957"},
+];
+
+const fmtK=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e4?(n/1e3).toFixed(0)+"K":n>=1e3?(n/1e3).toFixed(1)+"K":String(n);
+const fmtN=n=>n==null?"n/a":n.toLocaleString("en-US");
+const won=n=>n.toLocaleString("en-US")+"원";
+const WD="일월화수목금토";
+// 틱톡 ID → 베트남(UTC+7) 업로드 시각
+function vnTs(url){const m=url.match(/\/(?:video|photo)\/(\d+)/);return Number(BigInt(m[1])>>32n);}
+function vnDate(url){const d=new Date((vnTs(url)+7*3600)*1000);return d.toISOString().slice(0,10);}
+function vnWd(dstr){return WD[new Date(dstr+"T00:00:00Z").getUTCDay()];}
+D.forEach(d=>{d.date=vnDate(d.u);d.ts=vnTs(d.u);});
+
+// KPI
+const totalV=D.reduce((a,d)=>a+d.v,0);
+const totalS=D.reduce((a,d)=>a+(d.s||0),0);
+const totalP=D.reduce((a,d)=>a+d.p,0);
+document.getElementById("kpis").innerHTML=[
+ ["게시물",`${D.length}<small> 건</small>`,"비디오 30 · 포토 11"],
+ ["총 조회수",`${fmtK(totalV)}`,"41개 합산"],
+ ["총 저장수",`${totalS.toLocaleString("en-US")}`,"비디오 기준"],
+ ["투입 단가 합",`${(totalP/1e6).toFixed(1)}<small> 백만원</small>`,"시트 원화 기준"],
+].map(([l,v,s])=>`<div class="kpi"><div class="lbl">${l}</div><div class="val num">${v}</div><div class="sub">${s}</div></div>`).join("");
+
+// distribution
+const order=["sun","cap","reedle","asta","etc"];
+const cnt={};order.forEach(k=>cnt[k]=D.filter(d=>d.cat===k).length);
+document.getElementById("distbar").innerHTML=order.map(k=>`<span style="width:${cnt[k]/D.length*100}%;background:${CAT[k].col}"></span>`).join("");
+document.getElementById("distleg").innerHTML=order.map(k=>`<span><i style="background:${CAT[k].col}"></i>${CAT[k].name} <b class="num">${cnt[k]}</b></span>`).join("");
+
+// 제품별 예산·건수 표
+(function(){
+  const rows=order.map(k=>{
+    const items=D.filter(d=>d.cat===k);
+    return {k,cnt:items.length,
+      budget:items.reduce((a,d)=>a+d.p,0),
+      views:items.reduce((a,d)=>a+d.v,0),
+      saves:items.reduce((a,d)=>a+(d.s||0),0)};
+  }).sort((a,b)=>b.budget-a.budget);
+  const tot={cnt:D.length,budget:totalP,views:totalV,saves:totalS};
+  const line=r=>`<td>${r.budget?(r.budget/tot.budget*100).toFixed(1):"0.0"}%</td>`;
+  document.getElementById("sumbody").innerHTML=rows.map(r=>`<tr>
+    <td><span class="tag"><i style="background:${CAT[r.k].col}"></i>${CAT[r.k].name}</span></td>
+    <td>${r.cnt}건</td><td>${won(r.budget)}</td>${line(r)}
+    <td>${r.views.toLocaleString("en-US")}</td><td>${r.saves.toLocaleString("en-US")}</td></tr>`).join("")
+    +`<tr class="total"><td>합계</td><td>${tot.cnt}건</td><td>${won(tot.budget)}</td><td>100%</td>
+      <td>${tot.views.toLocaleString("en-US")}</td><td>${tot.saves.toLocaleString("en-US")}</td></tr>`;
+})();
+
+// 일자별 업로드 차트
+(function(){
+  const by={};D.forEach(d=>by[d.date]=(by[d.date]||0)+1);
+  const dates=Object.keys(by).sort();
+  const mx=Math.max(...Object.values(by));
+  document.getElementById("datechart").innerHTML=dates.map(dt=>{
+    const n=by[dt],peak=n===mx;
+    return `<div class="drow${peak?" peak":""}"><div class="dl">${dt.slice(5).replace("-","/")}<span class="wd">(${vnWd(dt)})</span></div>
+      <div class="bwrap"><div class="db" style="width:${n/mx*100}%"></div></div><div class="dc">${n}</div></div>`;
+  }).join("");
+  const peakDay=dates.reduce((a,b)=>by[b]>by[a]?b:a);
+  document.getElementById("datecap").textContent=`총 ${D.length}건 / ${dates.length}일 · 집중기간 6/28~7/3(38건, 93%) · 최다 ${peakDay.slice(5).replace("-","/")} ${mx}건 · 베트남(UTC+7) 기준, 게시물 ID에서 산출`;
+})();
+
+// filters
+let curFilter="all",curSort="views";
+const filtEl=document.getElementById("filters");
+filtEl.innerHTML=[["all","전체"],...order.map(k=>[k,CAT[k].name])]
+ .map(([k,n],i)=>`<button class="btn" data-filter="${k}" aria-pressed="${i===0}">${n}${k!=="all"?` <span class="num">${cnt[k]}</span>`:""}</button>`).join("");
+
+function render(){
+  let list=D.map((d,i)=>({...d,rank:i+1})); // rank = 조회수 기준(원본 정렬)
+  if(curFilter!=="all")list=list.filter(d=>d.cat===curFilter);
+  if(curSort==="saves")list.sort((a,b)=>(b.s||-1)-(a.s||-1));
+  else if(curSort==="saverate")list.sort((a,b)=>((b.s||0)/b.v)-((a.s||0)/a.v));
+  else if(curSort==="date")list.sort((a,b)=>b.ts-a.ts);
+  else list.sort((a,b)=>b.v-a.v);
+  document.getElementById("count").textContent=`${list.length}건 표시`;
+  document.getElementById("grid").innerHTML=list.map(d=>{
+    const cc=CAT[d.cat];
+    const srate=d.s!=null?` · 저장률 ${(d.s/d.v*100).toFixed(2)}%`:"";
+    return `<div class="post">
+      <div class="top">
+        <div class="rank" title="조회수 순위">${d.rank}</div>
+        <div class="who"><div class="handle">@${d.h}${d.flag?`<span class="flag">${d.flag}</span>`:""}</div>
+          <div class="sub">팔로워 <b class="num">${fmtK(d.f)}</b> · 단가 <b class="num">${won(d.p)}</b> · <span class="date">${d.date.slice(5).replace("-","/")}(${vnWd(d.date)})</span></div></div>
+        <div class="pchip" style="color:${cc.col};background:${cc.bg}">${cc.name}</div>
+      </div>
+      <div class="stats">
+        <div class="stat hi"><div class="k">조회수</div><div class="v">${fmtN(d.v)}</div></div>
+        <div class="stat"><div class="k">좋아요</div><div class="v">${fmtN(d.l)}</div></div>
+        <div class="stat"><div class="k">저장</div><div class="v">${fmtN(d.s)}</div></div>
+        <div class="stat"><div class="k">댓글</div><div class="v">${fmtN(d.c)}</div></div>
+      </div>
+      <div class="body">
+        <div class="row"><span class="rk">소구제품</span><span class="rv">${d.prod}${srate}</span></div>
+        <div class="row"><span class="rk">영상내용</span><span class="rv soft">${d.vid}</span></div>
+        <div class="row"><span class="rk">댓글반응</span><span class="rv soft">${d.cm}</span></div>
+      </div>
+      <div class="foot"><a class="gobtn" href="${d.u}" target="_blank" rel="noopener"><span class="arr">▶</span> 영상 보기 <span class="arr">↗</span></a></div>
+    </div>`;
+  }).join("");
+}
+filtEl.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;
+  curFilter=b.dataset.filter;filtEl.querySelectorAll(".btn").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+document.querySelector(".sorts").addEventListener("click",e=>{const b=e.target.closest("[data-sort]");if(!b)return;
+  curSort=b.dataset.sort;document.querySelectorAll("[data-sort]").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+render();
+</script>
